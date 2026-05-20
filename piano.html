@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Piano</title>
+    <style>
+        body { background: #020406; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .piano { display: flex; gap: 10px; }
+        .key { width: 50px; height: 180px; background: white; border-radius: 0 0 8px 8px; cursor: pointer; transition: background 0.1s; }
+        .key:active { background: #58a6ff; box-shadow: 0 0 20px #58a6ff; }
+    </style>
+</head>
+<body>
+<div class="piano">
+    <div class="key" onclick="playNote(261.63)"></div>
+    <div class="key" onclick="playNote(293.66)"></div>
+    <div class="key" onclick="playNote(329.63)"></div>
+    <div class="key" onclick="playNote(349.23)"></div>
+    <div class="key" onclick="playNote(392.00)"></div>
+</div>
+<script>
+    function playNote(freq) {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.5);
+        osc.start(); osc.stop(ctx.currentTime + 0.5);
+    }
+</script>
+</body>
+</html>
